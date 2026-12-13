@@ -14,5 +14,49 @@ expense_data = {
 # Pandas: Convert dictionary into a DataFrame
 df = pd.DataFrame(expense_data)
 
-print("--- Step 2: Expense Table ---")
+print("--- Expense Table ---")
 print(df)
+
+# NumPy: Extract the 'Amount' column as a 1D NumPy array
+amounts = df['Amount'].to_numpy()
+
+# NumPy: Basic aggregations
+total_spent = np.sum(amounts)
+highest_spent = np.max(amounts)
+average_spent = np.round(np.mean(amounts), 2)
+
+# NumPy: Vectorized calculation for percentage of total spending
+share_percent = np.round((amounts / total_spent) * 100, 2)
+
+# NumPy: Flag expenses above ₹1000 as 'High' and others as 'Normal'
+expense_tag = np.where(amounts > 1000, 'High', 'Normal')
+
+# 4. Pandas: Update DataFrame, filter high expenses & summarize by category
+df['Share (%)'] = share_percent
+df['Level'] = expense_tag
+
+high_expenses = df[df['Level'] == 'High']
+category_summary = df.groupby('Category')['Amount'].sum().sort_values(ascending=False)
+
+# 5. Core Python: Budget check & final report output
+remaining_budget = monthly_budget - total_spent
+
+print("--- Updated Expense Table ---")
+print(df)
+
+print("\n--- High Expenses (> ₹1000) ---")
+print(high_expenses)
+
+print("\n--- Category-Wise Total Spending ---")
+print(category_summary)
+
+print("\n--- Budget Summary ---")
+print(f"Monthly Budget : {monthly_budget}")
+print(f"Total Spent    : {total_spent}")
+print(f"Average / Day  : {average_spent}")
+
+if remaining_budget >= 0:
+    print(f"Status         : Within Budget! (₹{remaining_budget} remaining)")
+else:
+    print(f"Status         : Over Budget by ₹{abs(remaining_budget)}!")
+
