@@ -35,3 +35,9 @@ df['Department'] = df['Department'].fillna('Unassigned')
 
 print("\n--- Missing Values After Cleaning ---")
 print(df.isnull().sum())
+
+# NumPy: Tag Salary Band based on ₹65,000 threshold
+salaries = df['Salary'].to_numpy()
+df['Salary_Band'] = np.where(salaries >= 65000, 'Senior', 'Junior/Mid')
+
+
