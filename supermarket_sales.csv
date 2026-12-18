@@ -1,0 +1,37 @@
+OrderID,City,Category,Payment_Mode,Quantity,Unit_Price
+5001,Bengaluru,Electronics,Card,2,14500
+5002,Hyderabad,Groceries,UPI,8,320
+5003,Chennai,Clothing,UPI,3,1250
+5004,Bengaluru,Home Decor,Card,2,2800
+5005,Hyderabad,Electronics,Bank Transfer,1,24000
+5006,Chennai,Groceries,Cash,10,210
+5007,Bengaluru,Clothing,UPI,4,1500
+5008,Hyderabad,Home Decor,Card,3,1900
+5009,Chennai,Electronics,Card,1,18500
+5010,Bengaluru,Groceries,UPI,12,280
+5011,Hyderabad,Clothing,Cash,2,1800
+5012,Chennai,Home Decor,UPI,4,1450
+5013,Bengaluru,Electronics,Bank Transfer,2,11200
+5014,Hyderabad,Groceries,UPI,7,410
+5015,Chennai,Clothing,Card,5,950
+5016,Bengaluru,Home Decor,UPI,1,4200
+5017,Hyderabad,Electronics,Card,1,29500
+5018,Chennai,Groceries,UPI,9,260
+5019,Bengaluru,Clothing,Card,3,2100
+5020,Hyderabad,Home Decor,Cash,2,2400
+5021,Chennai,Electronics,Bank Transfer,1,16000
+5022,Bengaluru,Groceries,Cash,6,390
+5023,Hyderabad,Clothing,UPI,4,1350
+5024,Chennai,Home Decor,Card,2,3100
+5025,Bengaluru,Electronics,Card,1,22000
+5026,Hyderabad,Groceries,UPI,11,240
+5027,Chennai,Clothing,Cash,2,1650
+5028,Bengaluru,Home Decor,UPI,3,2200
+5029,Hyderabad,Electronics,UPI,2,9800
+5030,Chennai,Groceries,Card,8,350
+5031,Bengaluru,Clothing,UPI,6,850
+5032,Hyderabad,Home Decor,Card,1,5100
+5033,Chennai,Electronics,Card,1,27000
+5034,Bengaluru,Groceries,UPI,15,190
+5035,Hyderabad,Clothing,Cash,3,1400
+5036,Chennai,Home Decor,UPI,2,2650
