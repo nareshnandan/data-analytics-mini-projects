@@ -40,4 +40,39 @@ print(df.isnull().sum())
 salaries = df['Salary'].to_numpy()
 df['Salary_Band'] = np.where(salaries >= 65000, 'Senior', 'Junior/Mid')
 
+# Core Python: Custom function to calculate Annual Bonus by Department
+def calculate_bonus(row):
+    if row['Department'] in ['IT', 'Finance']:
+        return round(row['Salary'] * 0.12, 2)
+    else:
+        return round(row['Salary'] * 0.10, 2)
 
+# Pandas: Apply function row-wise (axis=1) & compute Total Compensation
+df['Annual_Bonus'] = df.apply(calculate_bonus, axis=1)
+df['Total_Package'] = df['Salary'] + df['Annual_Bonus']
+
+# Pandas: Group by Department for HR summary
+dept_summary = (
+    df.groupby('Department', as_index=False)
+    .agg(
+        Employees=('EmpID', 'count'),
+        Avg_Age=('Age', 'mean'),
+        Avg_Salary=('Salary', 'mean'),
+        Total_Payroll=('Total_Package', 'sum')
+    )
+    .sort_values(by='Total_Payroll', ascending=False)
+)
+
+dept_summary['Avg_Age'] = np.round(dept_summary['Avg_Age'], 1)
+dept_summary['Avg_Salary'] = np.round(dept_summary['Avg_Salary'], 2)
+
+print("\n--- Final Cleaned Employee Table ---")
+print(df.to_string(index=False))
+
+print("\n--- Department HR Summary ---")
+print(dept_summary.to_string(index=False))
+
+# Pandas: Save cleaned dataset and summary report
+df.to_csv('cleaned_employees.csv', index=False)
+dept_summary.to_csv('department_hr_summary.csv', index=False)
+print("\nSaved 'cleaned_employees.csv' and 'department_hr_summary.csv' successfully!")
